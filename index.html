@@ -48,30 +48,56 @@
           </div>
         </div>
 
-        <svg class="route" viewBox="40 20 940 600" role="img" aria-labelledby="route-title route-desc">
+        <svg class="route" viewBox="40 20 940 600" role="img"
+            aria-labelledby="route-title route-desc">
           <title id="route-title">The Runetes rune as a route map</title>
           <desc id="route-desc">The letter R, drawn as a route with six stops: platform as a product, multi-tenancy and isolation, Kubernetes at scale, reliability and incidents, efficiency and cost, infrastructure as code.</desc>
-          <g transform="translate(300 0)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path class="ghost" stroke-width="64" d="M167 72V565M215 80L440 182L198 295M205 300L440 565"/>
-            <path class="line spine" pathLength="1" stroke-width="8" d="M167 72V565"/>
-            <path class="line bowl" pathLength="1" stroke-width="8" d="M167 80L440 182L167 300"/>
-            <path class="line leg" pathLength="1" stroke-width="8" d="M167 300L440 565"/>
+
+          <g transform="translate(300 0)"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path class="ghost" stroke-width="64"
+                  d="M167 72V565
+                    M167 72L440 182L167 285
+                    M167 285L440 565"/>
+
+            <path class="line spine" pathLength="1" stroke-width="8"
+                  d="M167 72V565"/>
+
+            <path class="line bowl" pathLength="1" stroke-width="8"
+                  d="M167 72L440 182L167 285"/>
+
+            <path class="line leg" pathLength="1" stroke-width="8"
+                  d="M167 285L440 565"/>
           </g>
+
           <g transform="translate(300 0)">
             <circle class="stop" cx="167" cy="72" r="15"/>
-            <circle class="stop" cx="167" cy="300" r="15"/>
+            <circle class="stop" cx="167" cy="285" r="15"/>
             <circle class="stop" cx="167" cy="565" r="15"/>
             <circle class="stop" cx="440" cy="182" r="15"/>
-            <circle class="stop" cx="322" cy="432" r="15"/>
+            <circle class="stop" cx="310.325" cy="432" r="15"/>
             <circle class="stop" cx="440" cy="565" r="15"/>
           </g>
-          <g>
-            <text class="label" x="420" y="80" text-anchor="end">Platform as a product</text>
-            <text class="label" x="420" y="308" text-anchor="end">Multi-tenancy and isolation</text>
-            <text class="label" x="420" y="573" text-anchor="end">Kubernetes at scale</text>
-            <text class="label" x="792" y="182"><tspan x="792" dy="-4">Reliability</tspan><tspan x="792" dy="30">and incidents</tspan></text>
-            <text class="label" x="684" y="440">Efficiency and cost</text>
-            <text class="label" x="792" y="565"><tspan x="792" dy="-4">Infrastructure</tspan><tspan x="792" dy="30">as code</tspan></text>
+
+          <g dominant-baseline="middle">
+            <text class="label" x="420" y="72" text-anchor="end">Platform as a product</text>
+            <text class="label" x="420" y="285" text-anchor="end">Multi-tenancy and isolation</text>
+            <text class="label" x="420" y="565" text-anchor="end">Kubernetes at scale</text>
+
+            <text class="label" x="792" y="182">
+              <tspan x="792" dy="-15">Reliability</tspan>
+              <tspan x="792" dy="30">and incidents</tspan>
+            </text>
+
+            <text class="label" x="662.325" y="432">Efficiency and cost</text>
+
+            <text class="label" x="792" y="565">
+              <tspan x="792" dy="-15">Infrastructure</tspan>
+              <tspan x="792" dy="30">as code</tspan>
+            </text>
           </g>
         </svg>
       </div>
