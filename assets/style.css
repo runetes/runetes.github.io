@@ -144,73 +144,6 @@ a:hover {
   color: var(--ink);
 }
 
-/* Project selector, built by projects.js */
-
-.project-menu {
-  position: relative;
-}
-
-.project-menu summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--muted);
-  cursor: pointer;
-  list-style: none;
-}
-
-.project-menu summary::-webkit-details-marker {
-  display: none;
-}
-
-.project-menu summary::after {
-  content: "";
-  width: 0.4em;
-  height: 0.4em;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-0.12em) rotate(45deg);
-}
-
-.project-menu summary:hover,
-.project-menu[open] summary {
-  color: var(--ink);
-}
-
-.project-menu ul {
-  position: absolute;
-  top: calc(100% + 0.75rem);
-  left: 0;
-  min-width: 17rem;
-  max-height: calc(100vh - 5rem);
-  overflow-y: auto;
-  margin: 0;
-  padding: 0.4rem;
-  list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 18px 40px -24px rgba(7, 30, 21, 0.55);
-}
-
-.project-menu li.starts-group {
-  margin-top: 0.35rem;
-  padding-top: 0.35rem;
-  border-top: 1px solid var(--line);
-}
-
-.project-menu li a {
-  display: block;
-  padding: 0.4rem 0.6rem;
-  border-radius: 6px;
-}
-
-.project-menu li a:hover,
-.project-menu li a[aria-current="page"] {
-  background: var(--tint);
-  color: var(--ink);
-}
-
 /* Buttons */
 
 .button {
@@ -790,28 +723,12 @@ code {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Only the project selector stays in a narrow header; its list spans the
-     header rather than hanging off the middle of it. */
-  .site-nav > a {
+  .site-nav {
     display: none;
   }
 
   .site-header .wrap {
-    position: relative;
     justify-content: space-between;
-  }
-
-  .site-nav {
-    margin-inline-end: 0;
-  }
-
-  .project-menu {
-    position: static;
-  }
-
-  .project-menu ul {
-    top: 100%;
-    right: 0;
   }
 
   .theme-grid,
