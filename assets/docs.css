@@ -1,0 +1,269 @@
+/* Documentation pages on <project>.runetes.dev. Loaded after style.css, whose
+   tokens, header, footer, buttons and terminal figure these pages reuse. */
+
+.docs-hero {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.docs-hero h1 {
+  overflow-wrap: anywhere;
+}
+
+.docs-hero .lede {
+  margin-bottom: 1.5rem;
+}
+
+.docs-hero .origin {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Table of contents and article */
+
+.docs {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 46rem);
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.toc {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  font-size: 0.95rem;
+}
+
+.toc h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1rem;
+}
+
+/* The contents are a route: one line, one stop per section. */
+.toc ol {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc ol::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 2px;
+  background: var(--brand);
+}
+
+.toc li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.toc li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.toc a {
+  display: block;
+  padding-block: 0.3rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--ink);
+}
+
+.doc section {
+  padding-block: 0;
+  margin-bottom: 4rem;
+}
+
+.doc section:last-child {
+  margin-bottom: 0;
+}
+
+.doc h2 {
+  margin-bottom: 1.1rem;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
+
+.doc h3 {
+  margin: 2.25rem 0 0.7rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.doc p,
+.doc ul,
+.doc ol {
+  margin: 0 0 1.1rem;
+}
+
+.doc li {
+  margin-bottom: 0.4rem;
+}
+
+.doc code {
+  font: 400 0.9em var(--mono);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+
+.doc pre {
+  margin: 0 0 1.4rem;
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  border: 1px solid #1d3329;
+  border-radius: var(--radius);
+  background: var(--term);
+  color: var(--term-ink);
+  font: 400 0.875rem/1.75 var(--mono);
+  tab-size: 4;
+}
+
+.doc pre code {
+  padding: 0;
+  background: none;
+  font: inherit;
+  overflow-wrap: normal;
+}
+
+.doc pre .note,
+.doc pre .prompt {
+  color: var(--term-dim);
+}
+
+.doc pre .prompt {
+  user-select: none;
+}
+
+/* Reference tables scroll inside their own box on narrow screens. */
+.table {
+  margin: 0 0 1.4rem;
+  overflow-x: auto;
+}
+
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.doc th,
+.doc td {
+  padding: 0.65rem 1rem 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc th {
+  font-weight: 600;
+}
+
+.doc td:first-child {
+  min-width: 11rem;
+}
+
+.doc td code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* Steps that happen in order: the same route, with room to explain each stop. */
+.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+
+.doc .steps li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.4rem 3rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: var(--surface);
+  font: 600 0.9rem/1 var(--display);
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.95rem - 1px);
+  top: 1.9rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--brand);
+}
+
+.aside {
+  margin: 0 0 1.4rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.aside > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .docs .terminal pre,
+  .docs-hero .terminal pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 860px) {
+  .docs-hero .wrap,
+  .docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toc {
+    position: static;
+    max-height: none;
+  }
+}
