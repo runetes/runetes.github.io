@@ -213,7 +213,10 @@
             <li>Tracks each commit with a Gerrit-style Change-Id, so amended commits update their pull request.</li>
             <li>Rebases the stack after a merge.</li>
           </ul>
-          <a class="button primary" href="https://github.com/runetes/maiao">View maiao on GitHub</a>
+          <div class="actions">
+            <a class="button primary" href="https://maiao.runetes.dev/">Read the maiao docs</a>
+            <a class="button" href="https://github.com/runetes/maiao">View it on GitHub</a>
+          </div>
         </div>
         <figure class="terminal">
           <figcaption>one commit, one pull request</figcaption>
@@ -229,37 +232,37 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Our projects</h2>
-          <p>Every public project in the runetes organisation, with its <a href="#maturity">maturity level</a>. All are MIT licensed. Status as of 10 December 2026.</p>
+          <p>Every public project in the runetes organisation, with its <a href="#maturity">maturity level</a>. Each name opens its documentation. All are MIT licensed. Status as of 10 December 2026.</p>
         </div>
 
         <h3 class="group">Tools and operators</h3>
         <ul class="project-list">
           <li>
-            <a class="name" href="https://github.com/runetes/maiao">maiao</a>
+            <a class="name" href="https://maiao.runetes.dev/">maiao</a>
             <span class="level ga">GA</span>
             <p>A <code>git review</code> command that turns each local commit into its own stacked pull request on GitHub, GitLab, Gitea, Forgejo or Bitbucket Cloud.</p>
             <p class="status">Released as v1.8.1, with binaries for macOS, Linux and Windows and a Homebrew tap.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/noe">noe</a>
+            <a class="name" href="https://noe.runetes.dev/">noe</a>
             <span class="level experimental">Experimental</span>
             <p>A Kubernetes mutating webhook that schedules pods only on the CPU architectures their images support.</p>
             <p class="status">Helm chart in the repository. No release or container image of our own yet.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/ingress-allowlisting-controller">ingress-allowlisting-controller</a>
+            <a class="name" href="https://ingress-allowlisting-controller.runetes.dev/">ingress-allowlisting-controller</a>
             <span class="level experimental">Experimental</span>
             <p>A controller that applies IP allowlists, declared as custom resources, to Ingress, Istio, Traefik, NetworkPolicy and Service objects.</p>
             <p class="status">The v0.1.6 tag predates the move to the <code>runetes.dev</code> API group, and no public image is available yet. CRDs are <code>v1alpha1</code>.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/k8s-traffic-controller">k8s-traffic-controller</a>
+            <a class="name" href="https://k8s-traffic-controller.runetes.dev/">k8s-traffic-controller</a>
             <span class="level experimental">Experimental</span>
             <p>An operator that creates external-dns records with Route53 weights from Ingresses, to shift traffic between clusters.</p>
             <p class="status">No release yet. CRD is <code>v1beta1</code>.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/observability-operator">observability-operator</a>
+            <a class="name" href="https://observability-operator.runetes.dev/">observability-operator</a>
             <span class="level experimental">Experimental</span>
             <p>An operator that sets up metrics scraping, trace collectors and log shipping for each tenant namespace.</p>
             <p class="status">No release yet.</p>
@@ -269,37 +272,37 @@
         <h3 class="group">Go libraries</h3>
         <ul class="project-list">
           <li>
-            <a class="name" href="https://github.com/runetes/go-k8s-toolkit">go-k8s-toolkit</a>
+            <a class="name" href="https://go-k8s-toolkit.runetes.dev/">go-k8s-toolkit</a>
             <span class="level experimental">Experimental</span>
             <p>Kubernetes client configuration, KinD test helpers and a read-only client.</p>
             <p class="status">No tagged release.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/go-helm-toolkit">go-helm-toolkit</a>
+            <a class="name" href="https://go-helm-toolkit.runetes.dev/">go-helm-toolkit</a>
             <span class="level experimental">Experimental</span>
             <p>A wrapper around the Helm 3 command line, with chart discovery and test helpers.</p>
             <p class="status">No tagged release.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/go-log-toolkit">go-log-toolkit</a>
+            <a class="name" href="https://go-log-toolkit.runetes.dev/">go-log-toolkit</a>
             <span class="level experimental">Experimental</span>
             <p>logrus setup, context fields and a logr adapter.</p>
             <p class="status">No tagged release.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/go-grafana-toolkit">go-grafana-toolkit</a>
+            <a class="name" href="https://go-grafana-toolkit.runetes.dev/">go-grafana-toolkit</a>
             <span class="level experimental">Experimental</span>
             <p>A Grafana Cloud client and a publisher that pushes dashboards to several stacks.</p>
             <p class="status">No tagged release.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/go-testutils-toolkit">go-testutils-toolkit</a>
+            <a class="name" href="https://go-testutils-toolkit.runetes.dev/">go-testutils-toolkit</a>
             <span class="level experimental">Experimental</span>
             <p>Test helpers for files, fake HTTP servers and certificates.</p>
             <p class="status">No tagged release.</p>
           </li>
           <li>
-            <a class="name" href="https://github.com/runetes/go-system-toolkit">go-system-toolkit</a>
+            <a class="name" href="https://go-system-toolkit.runetes.dev/">go-system-toolkit</a>
             <span class="level experimental">Experimental</span>
             <p>Helpers for reading environment variables.</p>
             <p class="status">No tagged release.</p>
@@ -410,7 +413,6 @@
       <ul>
         <li><a href="https://medium.com/learnings-from-the-paas/">Medium: Learnings from the PaaS</a></li>
         <li><a href="https://github.com/runetes">GitHub: runetes</a></li>
-        <li><a href="https://github.com/orgs/runetes/discussions">Discussions</a></li>
       </ul>
       <p class="disclaimer">Runetes is an independent collective. It does not run the platform it writes about and is not affiliated with the brands named on this page.</p>
     </div>

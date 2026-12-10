@@ -19,3 +19,10 @@ python3 -m http.server 8123
 Pushes to `main` deploy through `.github/workflows/pages.yml`. In the GitHub
 repository settings, Pages must use "GitHub Actions" as its source and
 `runetes.dev` as its custom domain; DNS points the apex at GitHub Pages.
+
+## Project documentation sites
+
+Each project repository publishes `<repo>.runetes.dev` from its own `site/`
+directory (a wildcard CNAME points `*.runetes.dev` at GitHub Pages). They load
+`assets/fonts.css`, `assets/style.css` and `assets/docs.css` from runetes.dev, so
+a theme change here reaches all of them.
