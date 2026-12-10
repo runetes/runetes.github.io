@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+// Offline checks of the site. usage: scripts/verify [site directory]
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = process.argv[2] || path.join(__dirname, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const html = read("index.html");
+const script = read("assets/projects.js");
+const problems = [];
+
+try {
+  new vm.Script(script, { filename: "assets/projects.js" });
+} catch (e) {
+  problems.push(`assets/projects.js does not parse: ${e.message}`);
+}
+
+const entries = [...html.matchAll(/<li>\s*<a class="name" href="([^"]+)">([^<]+)<\/a>([\s\S]*?)<\/li>/g)];
+const listed = entries.map((e) => e[2]).sort();
+const groups = script.match(/const groups = \[([\s\S]*?)\n {2}\];/);
+const selectable = [...(groups ? groups[1] : "").matchAll(/"([^"]+)"/g)].map((m) => m[1]).sort();
+if (listed.length === 0) problems.push("index.html: no project entry found");
+if (JSON.stringify(listed) !== JSON.stringify(selectable)) {
+  const only = (a, b) => a.filter((name) => !b.includes(name)).join(", ") || "none";
+  problems.push(
+    `project lists differ. Only on the page: ${only(listed, selectable)}. Only in projects.js: ${only(selectable, listed)}`,
+  );
+}
+for (const [, , name, body] of entries) {
+  if (!/class="level (experimental|beta|ga|deprecated)"/.test(body)) problems.push(`${name}: no maturity level`);
+}
+
+const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+for (const [, anchor] of html.matchAll(/href="#([^"]*)"/g)) {
+  if (!ids.has(anchor)) problems.push(`index.html: link to missing #${anchor}`);
+}
+for (const [, ref] of html.matchAll(/(?:href|src)="((?!https?:|#|\/|mailto:)[^"]+)"/g)) {
+  if (!fs.existsSync(path.join(root, ref))) problems.push(`index.html: missing file ${ref}`);
+}
+
+for (const problem of problems) console.error(problem);
+console.log(problems.length ? `${problems.length} problem(s)` : `ok: ${listed.length} projects`);
+process.exit(problems.length ? 1 : 0);
