@@ -245,25 +245,25 @@
             <a class="name" href="https://github.com/runetes/noe">noe</a>
             <span class="level experimental">Experimental</span>
             <p>A Kubernetes mutating webhook that schedules pods only on the CPU architectures their images support.</p>
-            <p class="status">Helm chart in the repository. No release or container image of our own yet.</p>
+            <p class="status">Container image published from <code>main</code>, Helm chart in the repository. No tagged release yet.</p>
           </li>
           <li>
             <a class="name" href="https://github.com/runetes/ingress-allowlisting-controller">ingress-allowlisting-controller</a>
-            <span class="level experimental">Experimental</span>
+            <span class="level beta">Beta</span>
             <p>A controller that applies IP allowlists, declared as custom resources, to Ingress, Istio, Traefik, NetworkPolicy and Service objects.</p>
-            <p class="status">The v0.1.6 tag predates the move to the <code>runetes.dev</code> API group, and no public image is available yet. CRDs are <code>v1alpha1</code>.</p>
+            <p class="status">Released as v0.1.8 with a public image. Set the chart's image to that version: its default tag is not published. CRDs are <code>v1alpha1</code>.</p>
           </li>
           <li>
             <a class="name" href="https://github.com/runetes/k8s-traffic-controller">k8s-traffic-controller</a>
             <span class="level experimental">Experimental</span>
             <p>An operator that creates external-dns records with Route53 weights from Ingresses, to shift traffic between clusters.</p>
-            <p class="status">No release yet. CRD is <code>v1beta1</code>.</p>
+            <p class="status">Container image published from <code>main</code>; the chart's default image is a placeholder. No tagged release yet. CRD is <code>v1beta1</code>.</p>
           </li>
           <li>
             <a class="name" href="https://github.com/runetes/observability-operator">observability-operator</a>
             <span class="level experimental">Experimental</span>
             <p>An operator that sets up metrics scraping, trace collectors and log shipping for each tenant namespace.</p>
-            <p class="status">No release yet.</p>
+            <p class="status">Container image published from <code>main</code>. No tagged release yet.</p>
           </li>
         </ul>
 
