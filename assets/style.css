@@ -11,6 +11,9 @@
   --term: #0d1b16;
   --term-ink: #d6e8e0;
   --term-dim: #7f9a8e;
+  --level-experimental: #8a5300;
+  --level-beta: #1d5fa8;
+  --level-deprecated: #a8322a;
   --radius: 10px;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
@@ -30,6 +33,9 @@
     --on-brand: #06241a;
     --tint: rgba(43, 191, 142, 0.17);
     --term: #08110e;
+    --level-experimental: #e8b15c;
+    --level-beta: #7fb6f5;
+    --level-deprecated: #f19189;
     color-scheme: dark;
   }
 }
@@ -519,6 +525,143 @@ h2 {
   color: var(--term-dim);
 }
 
+/* Projects and maturity */
+
+.projects {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.group {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.3rem;
+}
+
+.section-head + .group {
+  margin-top: 0;
+}
+
+.project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+/* Name and level hang in the left gutter, so the level stays under the name
+   however far the description wraps. */
+.project-list li {
+  display: flow-root;
+  padding: 1.4rem 0 1.4rem 20rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-list .name,
+.project-list .level {
+  float: left;
+  clear: left;
+  margin-left: -20rem;
+}
+
+.project-list .name {
+  width: 18rem;
+  margin-bottom: 0.4rem;
+  font: 600 1.05rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.project-list p {
+  margin: 0;
+}
+
+.project-list .status {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+.level {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 500 0.8rem/1.4 var(--mono);
+}
+
+.level.experimental {
+  color: var(--level-experimental);
+}
+
+.level.beta {
+  color: var(--level-beta);
+}
+
+.level.ga {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+  color: var(--on-brand);
+}
+
+.level.deprecated {
+  color: var(--level-deprecated);
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.levels > div {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.levels dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.levels .promise {
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.levels .promise {
+  margin: 0.9rem 0 1.1rem;
+  font-weight: 500;
+}
+
+.expect {
+  margin: 0;
+}
+
+.expect dt {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 0.78rem/1.4 var(--mono);
+}
+
+.expect dd {
+  margin: 0.15rem 0 0.7rem;
+}
+
+.exception {
+  max-width: 48rem;
+  margin: 1.75rem 0 0;
+  color: var(--muted);
+}
+
 /* Footer */
 
 .site-footer {
@@ -588,8 +731,31 @@ h2 {
     justify-content: space-between;
   }
 
-  .theme-grid {
+  .theme-grid,
+  .levels {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-list li {
+    padding-left: 0;
+  }
+
+  .project-list .name,
+  .project-list .level {
+    margin-left: 0;
+  }
+
+  .project-list .name {
+    width: 100%;
+  }
+
+  .project-list p {
+    clear: left;
+    padding-top: 0.5rem;
+  }
+
+  .project-list .status {
+    padding-top: 0;
   }
 
   .theme-grid > div,

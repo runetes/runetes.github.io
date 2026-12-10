@@ -30,7 +30,8 @@
       <nav class="site-nav" aria-label="Main">
         <a href="#writing">Writing</a>
         <a href="#themes">Themes</a>
-        <a href="#open-source">Open source</a>
+        <a href="#projects">Projects</a>
+        <a href="#maturity">Maturity</a>
       </nav>
       <a class="button small" href="https://github.com/runetes">GitHub</a>
     </div>
@@ -44,7 +45,7 @@
           <p class="lede">Runetes is a collective of platform engineers. The multi-tenant Kubernetes platform we built and ran powered marketplaces serving millions of users every day. We publish the outages, trade-offs and fixes.</p>
           <div class="actions">
             <a class="button primary" href="https://medium.com/learnings-from-the-paas/">Read the stories</a>
-            <a class="button" href="https://github.com/runetes">Browse our repositories</a>
+            <a class="button" href="#projects">See our projects</a>
           </div>
         </div>
 
@@ -221,6 +222,181 @@
 <span class="prompt">$ </span>git review
 <span class="note"># two commits, two pull requests, stacked</span></pre>
         </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Our projects</h2>
+          <p>Every public project in the runetes organisation, with its <a href="#maturity">maturity level</a>. All are MIT licensed. Status as of 10 December 2026.</p>
+        </div>
+
+        <h3 class="group">Tools and operators</h3>
+        <ul class="project-list">
+          <li>
+            <a class="name" href="https://github.com/runetes/maiao">maiao</a>
+            <span class="level ga">GA</span>
+            <p>A <code>git review</code> command that turns each local commit into its own stacked pull request on GitHub, GitLab, Gitea, Forgejo or Bitbucket Cloud.</p>
+            <p class="status">Released as v1.8.1, with binaries for macOS, Linux and Windows and a Homebrew tap.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/noe">noe</a>
+            <span class="level experimental">Experimental</span>
+            <p>A Kubernetes mutating webhook that schedules pods only on the CPU architectures their images support.</p>
+            <p class="status">Helm chart in the repository. No release or container image of our own yet.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/ingress-allowlisting-controller">ingress-allowlisting-controller</a>
+            <span class="level experimental">Experimental</span>
+            <p>A controller that applies IP allowlists, declared as custom resources, to Ingress, Istio, Traefik, NetworkPolicy and Service objects.</p>
+            <p class="status">The v0.1.6 tag predates the move to the <code>runetes.dev</code> API group, and no public image is available yet. CRDs are <code>v1alpha1</code>.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/k8s-traffic-controller">k8s-traffic-controller</a>
+            <span class="level experimental">Experimental</span>
+            <p>An operator that creates external-dns records with Route53 weights from Ingresses, to shift traffic between clusters.</p>
+            <p class="status">No release yet. CRD is <code>v1beta1</code>.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/observability-operator">observability-operator</a>
+            <span class="level experimental">Experimental</span>
+            <p>An operator that sets up metrics scraping, trace collectors and log shipping for each tenant namespace.</p>
+            <p class="status">No release yet.</p>
+          </li>
+        </ul>
+
+        <h3 class="group">Go libraries</h3>
+        <ul class="project-list">
+          <li>
+            <a class="name" href="https://github.com/runetes/go-k8s-toolkit">go-k8s-toolkit</a>
+            <span class="level experimental">Experimental</span>
+            <p>Kubernetes client configuration, KinD test helpers and a read-only client.</p>
+            <p class="status">No tagged release.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/go-helm-toolkit">go-helm-toolkit</a>
+            <span class="level experimental">Experimental</span>
+            <p>A wrapper around the Helm 3 command line, with chart discovery and test helpers.</p>
+            <p class="status">No tagged release.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/go-log-toolkit">go-log-toolkit</a>
+            <span class="level experimental">Experimental</span>
+            <p>logrus setup, context fields and a logr adapter.</p>
+            <p class="status">No tagged release.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/go-grafana-toolkit">go-grafana-toolkit</a>
+            <span class="level experimental">Experimental</span>
+            <p>A Grafana Cloud client and a publisher that pushes dashboards to several stacks.</p>
+            <p class="status">No tagged release.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/go-testutils-toolkit">go-testutils-toolkit</a>
+            <span class="level experimental">Experimental</span>
+            <p>Test helpers for files, fake HTTP servers and certificates.</p>
+            <p class="status">No tagged release.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/go-system-toolkit">go-system-toolkit</a>
+            <span class="level experimental">Experimental</span>
+            <p>Helpers for reading environment variables.</p>
+            <p class="status">No tagged release.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="maturity" class="maturity">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Maturity levels</h2>
+          <p>A level tells you what to expect when you depend on a project. Volunteers maintain all of them: no level includes a service-level agreement, a response time or a guaranteed fix. A single API version or command can carry a lower level than its project, and is marked where it does.</p>
+        </div>
+        <dl class="levels">
+          <div>
+            <dt><span class="level experimental">Experimental</span></dt>
+            <dd>
+              <p class="promise">Try it and tell us what is missing.</p>
+              <dl class="expect">
+                <dt>Use it for</dt>
+                <dd>Evaluation and prototypes, not workloads you cannot afford to lose.</dd>
+                <dt>Breaking changes</dt>
+                <dd>Any release may change or remove anything.</dd>
+                <dt>Deprecation notice</dt>
+                <dd>None.</dd>
+                <dt>Upgrades</dt>
+                <dd>No upgrade path: you may have to reinstall.</dd>
+                <dt>Troubleshooting</dt>
+                <dd>Expect to read the source.</dd>
+                <dt>Documentation</dt>
+                <dd>What it does. Setup may be left to you.</dd>
+              </dl>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="level beta">Beta</span></dt>
+            <dd>
+              <p class="promise">Use it, and plan for some change.</p>
+              <dl class="expect">
+                <dt>Use it for</dt>
+                <dd>Non-critical workloads, or production if you can absorb a change.</dd>
+                <dt>Breaking changes</dt>
+                <dd>Only in a new minor version, with migration steps in the release notes.</dd>
+                <dt>Deprecation notice</dt>
+                <dd>At least 3 months before something is removed, where technically possible.</dd>
+                <dt>Upgrades</dt>
+                <dd>Tagged releases. Read the notes before moving to a new minor version.</dd>
+                <dt>Troubleshooting</dt>
+                <dd>Logs and error messages that say what failed. Metrics may be incomplete.</dd>
+                <dt>Documentation</dt>
+                <dd>Installation and usage.</dd>
+              </dl>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="level ga">GA</span></dt>
+            <dd>
+              <p class="promise">Generally available: build on it.</p>
+              <dl class="expect">
+                <dt>Use it for</dt>
+                <dd>Production.</dd>
+                <dt>Breaking changes</dt>
+                <dd>None within a major version.</dd>
+                <dt>Deprecation notice</dt>
+                <dd>At least 6 months. Removal happens only in a new major version.</dd>
+                <dt>Upgrades</dt>
+                <dd>Within a major version, your configuration keeps working.</dd>
+                <dt>Troubleshooting</dt>
+                <dd>Enough to diagnose a production problem: clear errors, adjustable log detail and a troubleshooting guide. Operators also expose metrics and Kubernetes events.</dd>
+                <dt>Documentation</dt>
+                <dd>Installation, usage and troubleshooting.</dd>
+              </dl>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="level deprecated">Deprecated</span></dt>
+            <dd>
+              <p class="promise">Plan your move away.</p>
+              <dl class="expect">
+                <dt>Use it for</dt>
+                <dd>Existing installations while you migrate. Nothing new.</dd>
+                <dt>Breaking changes</dt>
+                <dd>None planned, and no new features either.</dd>
+                <dt>Deprecation notice</dt>
+                <dd>The README names the replacement, or says there is none, and the date fixes stop: at least 6 months ahead for a former GA project, 3 for Beta, none for Experimental.</dd>
+                <dt>Upgrades</dt>
+                <dd>No further releases are promised. After that date the repository is archived; the code stays public.</dd>
+                <dt>Troubleshooting</dt>
+                <dd>As it was at the previous level.</dd>
+                <dt>Documentation</dt>
+                <dd>Migration notes where there is a replacement.</dd>
+              </dl>
+            </dd>
+          </div>
+        </dl>
+        <p class="exception">One exception to every notice period: we may break sooner to fix a security vulnerability, and we will say so in the release notes. No project is deprecated today.</p>
       </div>
     </section>
   </main>
