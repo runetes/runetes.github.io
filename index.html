@@ -230,7 +230,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Our projects</h2>
-          <p>Every public project in the runetes organisation, with its <a href="#maturity">maturity level</a>. All are MIT licensed. Status as of 10 December 2026.</p>
+          <p>Every public project in the runetes organisation, with its <a href="#maturity">maturity level</a>. All are MIT licensed except dynamic-controller-runtime, which is Apache-2.0. Status as of 12 December 2026.</p>
         </div>
 
         <h3 class="group">Tools and operators</h3>
@@ -303,6 +303,12 @@
             <a class="name" href="https://github.com/runetes/go-system-toolkit">go-system-toolkit</a>
             <span class="level experimental">Experimental</span>
             <p>Helpers for reading environment variables.</p>
+            <p class="status">No tagged release.</p>
+          </li>
+          <li>
+            <a class="name" href="https://github.com/runetes/dynamic-controller-runtime">dynamic-controller-runtime</a>
+            <span class="level experimental">Experimental</span>
+            <p>controller-runtime's API (builder, handler, predicate, manager) with controllers and watches that start, stop and restart at runtime, for operators that cannot declare the kinds they watch at compile time. It does not depend on controller-runtime, and <code>docs/migration.md</code> lists every difference. Licensed Apache-2.0.</p>
             <p class="status">No tagged release.</p>
           </li>
         </ul>
