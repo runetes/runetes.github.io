@@ -4,7 +4,7 @@
 (() => {
   const groups = [
     ["maiao", "noe", "ingress-allowlisting-controller", "k8s-traffic-controller", "observability-operator"],
-    ["go-k8s-toolkit", "go-helm-toolkit", "go-log-toolkit", "go-grafana-toolkit", "go-testutils-toolkit", "go-system-toolkit"],
+    ["go-k8s-toolkit", "go-helm-toolkit", "go-log-toolkit", "go-grafana-toolkit", "go-testutils-toolkit", "go-system-toolkit", "dynamic-controller-runtime"],
   ];
 
   const nav = document.querySelector(".site-nav");
